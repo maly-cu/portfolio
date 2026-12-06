@@ -72,43 +72,48 @@
 
                     <section class="mb-4">
                         <h4 class="fw-bold text-dark"><i class="fa-solid fa-circle-info text-primary me-2 fa-sm"></i>1. Overview</h4>
-                        <p class="text-muted">Malynda Chuks-Ugwoke ("we", "our", or "us") operates the SunScream mobile application as an ad-supported app available at no out-of-pocket cost to users, provided on an "as-is" basis. This Privacy Policy explains how SunScream collects, uses, and discloses personal data across the app and third-party services such as Google AdMob.</p>
+                        <p class="text-muted">Malynda Chuks-Ugwoke ("we", "our", or "us") operates the SunScream mobile application as an ad-supported app available at no out-of-pocket cost to users, provided on an "as-is" basis. This Privacy Policy explains how SunScream handles data locally on your device and interacts with third-party services such as Open-Meteo, Firebase (Crashlytics and Remote Config), and Google AdMob.</p>
                     </section>
 
                     <section class="mb-4">
                         <h4 class="fw-bold text-dark"><i class="fa-solid fa-location-crosshairs text-warning me-2 fa-sm"></i>2. Information Collection and Usage Requirements</h4>
-                        <p class="text-muted">To provide continuous, automated real-time ultraviolet monitoring, the application requires specific context permissions. The data processed is segmented below:</p>
+                        <p class="text-muted">To provide continuous, automated real-time ultraviolet monitoring, the application requires specific context permissions and local storage. Data handling is segmented below:</p>
 
                         <div class="p-3 bg-light rounded-3 mb-3">
                             <h6 class="fw-bold text-dark mb-1">A. Real-Time Geolocation Data</h6>
-                            <p class="small text-muted mb-0">The application requires background/foreground device location coordinates to poll satellite atmospheric sensors. This geographical information is processed purely on-device and forwarded anonymously to our external meteorological framework (such as the <strong>Open-Meteo API</strong>) to pull accurate hazard indices and weather metrics. <strong>We do not save or log your location tracking history on any external proprietary servers.</strong></p>
+                            <p class="small text-muted mb-0">The application uses foreground/background location coordinates (or a manually selected city/location) to request UV index and weather schedules from the <strong>Open-Meteo API</strong>. <strong>We do not save or log your location tracking history on any external proprietary servers.</strong></p>
                         </div>
 
                         <div class="p-3 bg-light rounded-3 mb-3">
-                            <h6 class="fw-bold text-dark mb-1">B. Device Identification Logs</h6>
-                            <p class="small text-muted mb-0">Standard device log information (such as operating system versions, individual internal hardware configurations, and performance crash intervals) may be processed temporarily by third-party tracking kits to guarantee application software stability updates.</p>
+                            <h6 class="fw-bold text-dark mb-1">B. Local Storage &amp; App State</h6>
+                            <p class="small text-muted mb-0">Your app settings (such as theme, language, and tracking intervals), cached weather/UV schedules, and active timer session state are stored locally on your device (for example via local preferences and on-device storage). Clearing app data or uninstalling the app removes this local data.</p>
+                        </div>
+
+                        <div class="p-3 bg-light rounded-3 mb-3">
+                            <h6 class="fw-bold text-dark mb-1">C. Device &amp; Crash Diagnostic Logs</h6>
+                            <p class="small text-muted mb-0">Standard device details (such as OS version, device model/configuration, and crash/error diagnostics) may be collected via <strong>Firebase Crashlytics</strong> and configuration flags fetched via <strong>Firebase Remote Config</strong> to maintain stability and feature configuration.</p>
                         </div>
 
                         <div class="p-3 bg-light rounded-3">
-                            <h6 class="fw-bold text-dark mb-1">C. Foreground Notification Service</h6>
-                            <p class="small text-muted mb-0">SunScream utilizes a persistent foreground notification service to maintain real-time sunscreen reapplication countdown timers, evaluate dynamic UV threshold schedules, and automatically terminate tracking at sunset while running in the background.</p>
+                            <h6 class="fw-bold text-dark mb-1">D. Foreground Notification Service</h6>
+                            <p class="small text-muted mb-0">SunScream uses a foreground service and local notifications/alarms to run sunscreen reapplication countdown timers, evaluate UV schedules, and automatically stop tracking at sunset.</p>
                         </div>
                     </section>
 
                     <section class="mb-4 border-top pt-4" id="data-policy">
-                        <h4 class="fw-bold text-dark"><i class="fa-solid fa-shield-halved text-info me-2 fa-sm"></i>3. App Data Policy & Data Safety Mandate</h4>
-                        <p class="text-muted">In strict accordance with Google Play Developer Policies and global Data Safety standards, we maintain complete transparency regarding data handling transparency metrics:</p>
+                        <h4 class="fw-bold text-dark"><i class="fa-solid fa-shield-halved text-info me-2 fa-sm"></i>3. App Data Policy &amp; Data Safety Mandate</h4>
+                        <p class="text-muted">In alignment with Google Play Developer Policies and Data Safety transparency practices, we document how data is protected and managed:</p>
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <div class="p-3 border rounded-3 h-100 bg-light bg-opacity-50">
-                                    <h6 class="fw-bold text-dark"><i class="fa-solid fa-lock text-success me-2"></i>Data Encryption</h6>
-                                    <p class="small text-muted mb-0">All analytical logs or system data handling generated transiently by the app are transmitted strictly via encrypted channels (HTTPS/TLS protocols) during transit to prevent unauthorized intercept routines.</p>
+                                    <h6 class="fw-bold text-dark"><i class="fa-solid fa-lock text-success me-2"></i>Data Encryption &amp; Local Storage</h6>
+                                    <p class="small text-muted mb-0">Network requests to external services (such as Open-Meteo, Firebase, and Google AdMob) use encrypted connections (HTTPS/TLS) in transit, while preferences and cached schedules stay on your device.</p>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="p-3 border rounded-3 h-100 bg-light bg-opacity-50">
-                                    <h6 class="fw-bold text-dark"><i class="fa-solid fa-trash-can text-danger me-2"></i>Data Deletion Rights</h6>
-                                    <p class="small text-muted mb-0">Since SunScream processes location context temporarily and doesn't manage account setups on external databases, no user profiling traits are stored. You can request absolute data wipe verification by emailing our helpdesk.</p>
+                                    <h6 class="fw-bold text-dark"><i class="fa-solid fa-trash-can text-danger me-2"></i>Data Deletion &amp; Control</h6>
+                                    <p class="small text-muted mb-0">SunScream does not require user accounts or maintain personal profiles on proprietary servers. You can clear local app data or uninstall the app anytime, or contact us with privacy or data deletion questions.</p>
                                 </div>
                             </div>
                         </div>
@@ -116,26 +121,28 @@
 
                     <section class="mb-4">
                         <h4 class="fw-bold text-dark"><i class="fa-solid fa-rectangle-ad text-success me-2 fa-sm"></i>4. Third-Party Service Provider Frameworks</h4>
-                        <p class="text-muted">The app utilizes external monetization and development software bundles that may capture user attributes governed independently by their own respect rules. Below are links directly to the privacy data documentation of our third-party service pipelines:</p>
+                        <p class="text-muted">SunScream relies on third-party weather, diagnostics/configuration, and advertising services that process data under their own respective privacy policies:</p>
                         <ul class="text-muted ps-3">
-                            <li class="mb-2"><a href="https://policies.google.com/privacy" target="_blank" class="text-primary text-decoration-none fw-medium">Google Play Services Data Rules</a></li>
-                            <li class="mb-2"><a href="https://support.google.com/admob/answer/6128543?hl=en" target="_blank" class="text-primary text-decoration-none fw-medium">Google AdMob Monetization Disclosure Policy</a></li>
+                            <li class="mb-2"><a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener noreferrer" class="text-primary text-decoration-none fw-medium">Open-Meteo Weather &amp; UV Data Service</a></li>
+                            <li class="mb-2"><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" class="text-primary text-decoration-none fw-medium">Firebase Privacy and Security (Crashlytics &amp; Remote Config)</a></li>
+                            <li class="mb-2"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-primary text-decoration-none fw-medium">Google Play Services &amp; Google Privacy Policy</a></li>
+                            <li class="mb-2"><a href="https://support.google.com/admob/answer/6128543?hl=en" target="_blank" rel="noopener noreferrer" class="text-primary text-decoration-none fw-medium">Google AdMob Monetization Disclosure Policy</a></li>
                         </ul>
                     </section>
 
                     <section class="mb-4">
                         <h4 class="fw-bold text-dark"><i class="fa-solid fa-cookie-bite text-secondary me-2 fa-sm"></i>5. Tracking and Cookies</h4>
-                        <p class="text-muted">Cookies are files containing miniature datasets commonly deployed as anonymous identification trackers. SunScream does not configure or initialize native browser cookies explicitly. However, third-party code elements or mobile advertising software development kits (SDKs) may inject systemic operational tokens to optimize contextual ad layout spaces.</p>
+                        <p class="text-muted">SunScream does not initialize browser cookies directly. However, mobile SDKs integrated into the app (such as Google Mobile Ads / AdMob) may use advertising identifiers, app instance identifiers, or similar SDK tokens for ad delivery, frequency capping, measurement, and fraud prevention in accordance with their policies.</p>
                     </section>
 
                     <section class="mb-4">
                         <h4 class="fw-bold text-dark"><i class="fa-solid fa-user-shield text-danger me-2 fa-sm"></i>6. Child Data Protection Mandate</h4>
-                        <p class="text-muted">Our operational features do not directly address or target audiences under the age of 13. We do not knowingly compile or interact with personal traits associated with children. In any event where discovery metrics indicate a child under 13 has bypassed validation checkpoints and left data trails, we execute instant wipe scripts across all volatile tracking channels.</p>
+                        <p class="text-muted">SunScream is not directed to children under the age of 13, and we do not knowingly collect personal information from children under 13. If you believe data from a child under 13 has been collected or shared, please contact us so we can address it promptly.</p>
                     </section>
 
                     <section class="mb-4">
                         <h4 class="fw-bold text-dark"><i class="fa-solid fa-rotate text-primary me-2 fa-sm"></i>7. Changes to This Privacy Policy</h4>
-                        <p class="text-muted">We may update our Privacy Policy from time to time. You are advised to review this page periodically for any changes. Updates are effective immediately upon posting to this page, as indicated by the "Last Updated" date above.</p>
+                        <p class="text-muted">We may update this Privacy Policy periodically as the app or third-party services evolve. Updates take effect when posted on this page, reflected by the "Last Updated" date above.</p>
                     </section>
 
                     <section class="mb-0 border-top pt-4">
